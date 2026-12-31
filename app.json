@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "像素贪吃蛇",
+    "navigationBarBackgroundColor": "#152238",
+    "navigationBarTextStyle": "white",
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#101827"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

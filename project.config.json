@@ -1,0 +1,13 @@
+{
+  "description": "像素贪吃蛇微信小程序",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "pixel-snake",
+  "miniprogramRoot": "./"
+}

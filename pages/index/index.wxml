@@ -1,0 +1,41 @@
+<view class="game-page">
+  <view class="topbar">
+    <view class="score-card">
+      <text class="score-label">得分</text>
+      <text class="score-value">{{score}}</text>
+    </view>
+    <view class="score-card">
+      <text class="score-label">最高分</text>
+      <text class="score-value">{{bestScore}}</text>
+    </view>
+  </view>
+
+  <view class="board-wrap">
+    <canvas
+      id="gameCanvas"
+      type="2d"
+      class="game-canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchend="onTouchEnd"
+    ></canvas>
+
+    <view class="game-mask" wx:if="{{gameStatus !== 'playing'}}">
+      <view class="mask-card">
+        <text class="mask-title">{{gameStatus === 'ready' ? '像素贪吃蛇' : gameStatus === 'paused' ? '已暂停' : '游戏结束'}}</text>
+        <text class="mask-subtitle">{{gameStatus === 'ready' ? '滑动屏幕控制方向' : gameStatus === 'paused' ? '休息一下再继续' : '得分：' + score}}</text>
+        <button class="primary-button" bindtap="startGame">{{gameStatus === 'ready' ? '开始游戏' : gameStatus === 'paused' ? '继续游戏' : '再来一局'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="controls">
+    <button class="control-button pause-button" bindtap="togglePause">{{gameStatus === 'paused' ? '继续' : '暂停'}}</button>
+    <view class="dpad">
+      <button class="dpad-button up" data-direction="up" bindtap="onDirectionButton">▲</button>
+      <button class="dpad-button left" data-direction="left" bindtap="onDirectionButton">◀</button>
+      <view class="dpad-center"></view>
+      <button class="dpad-button right" data-direction="right" bindtap="onDirectionButton">▶</button>
+      <button class="dpad-button down" data-direction="down" bindtap="onDirectionButton">▼</button>
+    </view>
+  </view>
+</view>
